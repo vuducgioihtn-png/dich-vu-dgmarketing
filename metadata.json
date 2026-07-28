@@ -1,0 +1,6 @@
+{
+  "name": "DG Marketing Việt Nam",
+  "description": "Giao diện trang chủ tối ưu chuyển đổi và công cụ chẩn đoán hiệu suất marketing AI thực chiến cho doanh nghiệp SMEs Việt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
