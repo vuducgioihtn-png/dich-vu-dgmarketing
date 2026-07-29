@@ -29,7 +29,7 @@ export default function ContactForm() {
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.phone.trim()) {
       alert("Vui lòng điền Họ tên và Số điện thoại liên hệ.");
@@ -38,11 +38,22 @@ export default function ContactForm() {
 
     setSubmitting(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
       setSubmitted(true);
-    }, 1200);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

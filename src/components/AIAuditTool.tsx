@@ -86,10 +86,23 @@ export default function AIAuditTool() {
         body: JSON.stringify(inputs),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get("content-type");
+      let data: any = {};
+      if (contentType && contentType.includes("application/json")) {
+        data = await response.json();
+      } else {
+        const text = await response.text();
+        throw new Error(`Máy chủ phản hồi không đúng định dạng (${response.status})`);
+      }
 
       if (!response.ok) {
-        throw new Error(data.error || "Không thể thực hiện chẩn đoán.");
+        let errText = "Không thể thực hiện chẩn đoán.";
+        if (typeof data.error === "string") {
+          errText = data.error;
+        } else if (data.error && typeof data.error === "object") {
+          errText = data.error.message || JSON.stringify(data.error);
+        }
+        throw new Error(errText);
       }
 
       setAuditResult(data.auditResult);
